@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Tracker Dashboard</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div id="app" class="app">
+        <!-- Loading Screen -->
+        <div id="loadingScreen" class="loading-screen">
+            <div class="loading-container">
+                <div class="loading-spinner"></div>
+                <h2>Loading Instagram Data...</h2>
+                <p id="loadingStatus">Initializing...</p>
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Prompt -->
+        <div id="loginPrompt" class="login-prompt hidden">
+            <div class="login-container">
+                <div class="login-icon">🔒</div>
+                <h2>Please Login to Instagram</h2>
+                <p>You need to be logged into Instagram to use this tracker.</p>
+                <a href="https://www.instagram.com" target="_blank" class="btn btn-primary">
+                    Go to Instagram
+                </a>
+                <button id="retryLogin" class="btn btn-secondary">Try Again</button>
+            </div>
+        </div>
+
+        <!-- Dashboard -->
+        <div id="dashboard" class="dashboard hidden">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-content">
+                    <div class="logo">
+                        <h1>📊 IG Tracker</h1>
+                    </div>
+                    <div class="header-actions">
+                        <button id="refreshBtn" class="btn btn-icon" title="Refresh Data">
+                            <span class="icon">🔄</span>
+                        </button>
+                        <button id="settingsBtn" class="btn btn-icon" title="Settings">
+                            <span class="icon">⚙️</span>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- User Profile Section -->
+            <section class="profile-section">
+                <div class="profile-card">
+                    <div class="profile-info">
+                        <div class="profile-avatar">
+                            <img id="userAvatar" src="" alt="Profile Picture">
+                        </div>
+                        <div class="profile-details">
+                            <h2 id="userFullName">Loading...</h2>
+                            <p id="userUsername">@loading</p>
+                            <div class="profile-stats">
+                                <div class="stat">
+                                    <span class="stat-number" id="followersCount">0</span>
+                                    <span class="stat-label">Followers</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-number" id="followingCount">0</span>
+                                    <span class="stat-label">Following</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-number" id="postsCount">0</span>
+                                    <span class="stat-label">Posts</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="last-sync">
+                        <span>Last sync: </span>
+                        <span id="lastSyncTime">Never</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analytics Cards -->
+            <section class="analytics-section">
+                <div class="analytics-grid">
+                    <div class="analytics-card" data-category="notFollowingBack">
+                        <div class="card-header">
+                            <h3>Not Following Back</h3>
+                            <span class="card-count" id="notFollowingBackCount">0</span>
+                        </div>
+                        <div class="card-icon">👥</div>
+                    </div>
+                    
+                    <div class="analytics-card" data-category="iAmNotFollowingBack">
+                        <div class="card-header">
+                            <h3>I'm Not Following Back</h3>
+                            <span class="card-count" id="iAmNotFollowingBackCount">0</span>
+                        </div>
+                        <div class="card-icon">🚫</div>
+                    </div>
+                    
+                    <div class="analytics-card" data-category="mutualFollowers">
+                        <div class="card-header">
+                            <h3>Mutual Followers</h3>
+                            <span class="card-count" id="mutualFollowersCount">0</span>
+                        </div>
+                        <div class="card-icon">🤝</div>
+                    </div>
+                    
+                    <div class="analytics-card" data-category="lostFollowers">
+                        <div class="card-header">
+                            <h3>Lost Followers</h3>
+                            <span class="card-count" id="lostFollowersCount">0</span>
+                        </div>
+                        <div class="card-icon">📉</div>
+                    </div>
+                    
+                    <div class="analytics-card" data-category="newFollowers">
+                        <div class="card-header">
+                            <h3>New Followers</h3>
+                            <span class="card-count" id="newFollowersCount">0</span>
+                        </div>
+                        <div class="card-icon">📈</div>
+                    </div>
+                    
+                    <div class="analytics-card" data-category="followers">
+                        <div class="card-header">
+                            <h3>All Followers</h3>
+                            <span class="card-count" id="allFollowersCount">0</span>
+                        </div>
+                        <div class="card-icon">👤</div>
+                    </div>
+                    
+                    <div class="analytics-card" data-category="followings">
+                        <div class="card-header">
+                            <h3>All Following</h3>
+                            <span class="card-count" id="allFollowingCount">0</span>
+                        </div>
+                        <div class="card-icon">➕</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts Section -->
+            <section class="charts-section">
+                <div class="chart-container">
+                    <h3>Followers Growth Chart</h3>
+                    <canvas id="followersChart"></canvas>
+                </div>
+            </section>
+
+            <!-- User List Section -->
+            <section class="list-section">
+                <div class="list-header">
+                    <h3 id="listTitle">Users</h3>
+                    <div class="list-controls">
+                        <div class="search-container">
+                            <input type="text" id="searchInput" placeholder="Search users..." class="search-input">
+                            <span class="search-icon">🔍</span>
+                        </div>
+                        <select id="sortSelect" class="sort-select">
+                            <option value="username">Sort by Username</option>
+                            <option value="fullname">Sort by Full Name</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="user-list-container">
+                    <div id="userList" class="user-list">
+                        <!-- Users will be populated here -->
+                    </div>
+                    
+                    <div class="pagination">
+                        <button id="prevPageBtn" class="btn btn-small" disabled>Previous</button>
+                        <span id="pageInfo">Page 1 of 1</span>
+                        <button id="nextPageBtn" class="btn btn-small" disabled>Next</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Settings Modal -->
+        <div id="settingsModal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Settings</h3>
+                    <button id="closeSettingsBtn" class="btn btn-icon">×</button>
+                </div>
+                <div class="modal-body">
+                    <div class="setting-group">
+                        <label>Refresh Interval (minutes):</label>
+                        <select id="refreshInterval">
+                            <option value="30">30 minutes</option>
+                            <option value="60" selected>1 hour</option>
+                            <option value="120">2 hours</option>
+                            <option value="360">6 hours</option>
+                        </select>
+                    </div>
+                    <div class="setting-group">
+                        <label>
+                            <input type="checkbox" id="showNotifications"> 
+                            Show notifications for changes
+                        </label>
+                    </div>
+                    <div class="setting-group">
+                        <label>
+                            <input type="checkbox" id="darkMode"> 
+                            Dark mode
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="saveSettingsBtn" class="btn btn-primary">Save Settings</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div id="toastContainer" class="toast-container"></div>
+    </div>
+    <script src="chart.js"></script>
+    <script src="instagram-api.js"></script>
+    <script src="storage.js"></script>
+    <script src="ui-components.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>
