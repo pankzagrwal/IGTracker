@@ -51,18 +51,18 @@
                     <div class="header-actions">
                         <!-- Subscription Status -->
                         <div id="subscriptionStatus" class="subscription-status free">
-                            🆓 Free User
+                            🆓 Free Tier
                         </div>
                         
-                        <!-- Dark Mode Toggle Button -->
-                        <button id="themeToggle" class="btn btn-icon" title="Toggle Dark/Light Mode">
-                            <span class="icon">🌙</span>
-                        </button>
-                        
-                        <!-- Refresh Button with Limitations -->
+                        <!-- Refresh Button with Better Icon -->
                         <div class="refresh-container">
-                            <button id="refreshBtn" class="btn btn-icon" title="Refresh Data">
-                                <span class="icon">🔄</span>
+                            <button id="refreshBtn" class="btn btn-icon refresh-btn" title="Refresh Data">
+                                <svg class="refresh-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M4 4V10H10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M20 20V14H14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M4 10L8.3 6.8C9.5 5.8 11 5.3 12.5 5.3C16.2 5.3 19.2 8.3 19.2 12C19.2 12.8 19 13.5 18.7 14.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M20 14L15.7 17.2C14.5 18.2 13 18.7 11.5 18.7C7.8 18.7 4.8 15.7 4.8 12C4.8 11.2 5 10.5 5.3 9.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
                             </button>
                             <div class="refresh-info" data-free-label>
                                 <span class="refresh-count" id="refreshCount">1</span> left today
@@ -76,7 +76,7 @@
                             <span class="icon">⚙️</span>
                         </button>
                         
-                        <!-- Upgrade Button -->
+                        <!-- Upgrade Button (Free users only) -->
                         <button data-upgrade-btn class="btn btn-primary upgrade-btn">
                             <span class="icon">🚀</span>
                             Upgrade to Pro
@@ -123,13 +123,11 @@
                 <div class="promotion-content">
                     <div class="promotion-icon">🚀</div>
                     <div class="promotion-text">
-                        <h3>Unlock Premium Features</h3>
-                        <p>Get unlimited refreshes, advanced charts, export options, and more for just <strong>$1.49/month</strong></p>
+                        <h3>Unlock Pro Features</h3>
+                        <p>Get unlimited refreshes and export functionality for just <strong>$1.49/month</strong></p>
                         <div class="feature-highlights">
                             <span class="feature-badge">✨ Unlimited Refreshes</span>
-                            <span class="feature-badge">📈 Growth Charts</span>
                             <span class="feature-badge">📊 Data Export</span>
-                            <span class="feature-badge">🎯 Batch Actions</span>
                         </div>
                     </div>
                     <button data-upgrade-btn class="btn btn-primary promotion-btn">
@@ -147,10 +145,6 @@
                             <span class="card-count" id="notFollowingBackCount">0</span>
                         </div>
                         <div class="card-icon">👥</div>
-                        <!-- Export Button (Pro Only) -->
-                        <button class="card-export-btn" data-pro-feature disabled title="Export to CSV - Pro Feature">
-                            📊 Export
-                        </button>
                     </div>
                     
                     <div class="analytics-card" data-category="iAmNotFollowingBack">
@@ -159,9 +153,6 @@
                             <span class="card-count" id="iAmNotFollowingBackCount">0</span>
                         </div>
                         <div class="card-icon">🚫</div>
-                        <button class="card-export-btn" data-pro-feature disabled title="Export to CSV - Pro Feature">
-                            📊 Export
-                        </button>
                     </div>
                     
                     <div class="analytics-card" data-category="mutualFollowers">
@@ -170,9 +161,6 @@
                             <span class="card-count" id="mutualFollowersCount">0</span>
                         </div>
                         <div class="card-icon">🤝</div>
-                        <button class="card-export-btn" data-pro-feature disabled title="Export to CSV - Pro Feature">
-                            📊 Export
-                        </button>
                     </div>
                     
                     <div class="analytics-card" data-category="lostFollowers">
@@ -181,9 +169,6 @@
                             <span class="card-count" id="lostFollowersCount">0</span>
                         </div>
                         <div class="card-icon">📉</div>
-                        <button class="card-export-btn" data-pro-feature disabled title="Export to CSV - Pro Feature">
-                            📊 Export
-                        </button>
                     </div>
                     
                     <div class="analytics-card" data-category="newFollowers">
@@ -192,9 +177,6 @@
                             <span class="card-count" id="newFollowersCount">0</span>
                         </div>
                         <div class="card-icon">📈</div>
-                        <button class="card-export-btn" data-pro-feature disabled title="Export to CSV - Pro Feature">
-                            📊 Export
-                        </button>
                     </div>
                     
                     <div class="analytics-card" data-category="followers">
@@ -203,9 +185,6 @@
                             <span class="card-count" id="allFollowersCount">0</span>
                         </div>
                         <div class="card-icon">👤</div>
-                        <button class="card-export-btn" data-pro-feature disabled title="Export to CSV - Pro Feature">
-                            📊 Export
-                        </button>
                     </div>
                     
                     <div class="analytics-card" data-category="followings">
@@ -214,36 +193,15 @@
                             <span class="card-count" id="allFollowingCount">0</span>
                         </div>
                         <div class="card-icon">➕</div>
-                        <button class="card-export-btn" data-pro-feature disabled title="Export to CSV - Pro Feature">
-                            📊 Export
-                        </button>
                     </div>
                 </div>
             </section>
 
-            <!-- Charts Section (Pro Only) -->
-            <section class="charts-section" data-pro-feature>
-                <!-- Pro Feature Overlay -->
-                <div class="pro-feature-overlay" data-free-label>
-                    <div class="pro-overlay-content">
-                        <div class="pro-overlay-icon">📈</div>
-                        <h3>Advanced Charts & Analytics</h3>
-                        <p>Track your follower growth, engagement trends, and get detailed insights with Pro</p>
-                        <div class="pro-feature-list">
-                            <div class="pro-feature-item">📊 Follower Growth Charts</div>
-                            <div class="pro-feature-item">📈 Engagement Analytics</div>
-                            <div class="pro-feature-item">🎯 Performance Insights</div>
-                            <div class="pro-feature-item">📋 Historical Data</div>
-                        </div>
-                        <button data-upgrade-btn class="btn btn-primary">
-                            Upgrade to Pro - $1.49/month
-                        </button>
-                    </div>
-                </div>
-                
+            <!-- Charts Section (Available for Everyone) -->
+            <section class="charts-section">
                 <div class="chart-container">
-                    <h3 data-chart-access>📈 Followers Growth Chart</h3>
-                    <canvas id="followersChart" data-chart-access></canvas>
+                    <h3>📈 Followers Growth Chart</h3>
+                    <canvas id="followersChart"></canvas>
                 </div>
             </section>
 
@@ -260,26 +218,15 @@
                             <option value="username">Sort by Username</option>
                             <option value="fullname">Sort by Full Name</option>
                         </select>
-                        <!-- Export All Button (Pro Only) -->
-                        <button id="exportAllBtn" class="btn btn-secondary" data-pro-feature disabled title="Export All Data - Pro Feature">
-                            📊 Export All
+                        <!-- Export Button (Pro Only) - Positioned here near the list -->
+                        <button id="exportBtn" class="btn btn-secondary export-btn" title="Export Current List - Pro Feature">
+                            <span class="icon">📊</span>
+                            Export List
                         </button>
                     </div>
                 </div>
                 
                 <div class="user-list-container">
-                    <!-- Free Tier Limitation Notice -->
-                    <div class="free-limitation-notice" data-free-label>
-                        <div class="limitation-content">
-                            <span class="limitation-icon">ℹ️</span>
-                            <span class="limitation-text">
-                                Free users can view up to 50 users. 
-                                <button data-upgrade-btn class="limitation-upgrade-link">Upgrade to Pro ($1.49/month)</button> 
-                                to see unlimited users and unlock export features.
-                            </span>
-                        </div>
-                    </div>
-                    
                     <div id="userList" class="user-list">
                         <!-- Users will be populated here -->
                     </div>
@@ -310,8 +257,9 @@
                                     <span class="tier-badge free">🆓 Free Tier</span>
                                     <div class="tier-features">
                                         <div class="feature-item">• 1 refresh per day</div>
-                                        <div class="feature-item">• Basic user lists (50 users max)</div>
-                                        <div class="feature-item">• No charts or export</div>
+                                        <div class="feature-item">• Full charts access</div>
+                                        <div class="feature-item">• Unlimited user lists</div>
+                                        <div class="feature-item">• No export functionality</div>
                                     </div>
                                 </div>
                                 <div class="license-input-section">
@@ -338,11 +286,9 @@
                                     <span class="tier-badge pro">🔥 Pro Member</span>
                                     <div class="tier-features">
                                         <div class="feature-item">✅ Unlimited refreshes</div>
-                                        <div class="feature-item">✅ Advanced charts & analytics</div>
-                                        <div class="feature-item">✅ Export all data</div>
+                                        <div class="feature-item">✅ Full charts access</div>
                                         <div class="feature-item">✅ Unlimited user lists</div>
-                                        <div class="feature-item">✅ Batch operations</div>
-                                        <div class="feature-item">✅ Priority support</div>
+                                        <div class="feature-item">✅ Export all data</div>
                                     </div>
                                 </div>
                                 <div class="license-actions">
@@ -381,42 +327,17 @@
                             <input type="checkbox" id="showNotifications"> 
                             🔔 Show notifications for changes
                         </label>
-                        <div class="notification-settings" data-pro-feature>
-                            <label>
-                                <input type="checkbox" id="emailNotifications" disabled> 
-                                📧 Email notifications (Pro)
-                            </label>
-                            <label>
-                                <input type="checkbox" id="advancedNotifications" disabled> 
-                                🔔 Advanced notification triggers (Pro)
-                            </label>
-                        </div>
-                    </div>
-                    
-                    <div class="setting-group">
-                        <label>
-                            <input type="checkbox" id="darkMode"> 
-                            🌙 Dark mode
-                        </label>
                     </div>
 
-                    <!-- Usage Statistics (Pro Feature) -->
-                    <div class="setting-group" data-pro-feature>
+                    <!-- Usage Statistics -->
+                    <div class="setting-group">
                         <h4>📊 Usage Statistics</h4>
-                        <div class="pro-feature-overlay-small" data-free-label>
-                            <p>📈 View detailed usage stats with Pro</p>
-                            <button data-upgrade-btn class="btn btn-small btn-primary">Upgrade</button>
-                        </div>
-                        <div class="usage-stats" data-pro-label style="display: none;">
+                        <div class="usage-stats">
                             <div class="stat-item">
                                 <span class="stat-label">Today's refreshes:</span>
                                 <span class="stat-value" id="todayRefreshes">--</span>
                             </div>
-                            <div class="stat-item">
-                                <span class="stat-label">This month:</span>
-                                <span class="stat-value" id="monthlyRefreshes">--</span>
-                            </div>
-                            <div class="stat-item">
+                            <div class="stat-item" data-pro-label style="display: none;">
                                 <span class="stat-label">Data exported:</span>
                                 <span class="stat-value" id="exportsCount">--</span>
                             </div>
@@ -440,6 +361,5 @@
     <script src="gumroad-license-manager.js"></script>
     <script src="ui-components.js"></script>
     <script src="dashboard.js"></script>
-
 </body>
 </html>

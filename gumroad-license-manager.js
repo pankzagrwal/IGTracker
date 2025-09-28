@@ -1,5 +1,6 @@
-// Gumroad License Manager - Client-Side Only (No Webhook Server Needed)
-// Integrates with Gumroad for $1.49/month subscription
+// Updated Gumroad License Manager with new monetization strategy
+// Free: Charts available, unlimited users, 1 refresh per day
+// Pro: Unlimited refreshes + export functionality
 
 class GumroadLicenseManager {
   constructor() {
@@ -143,18 +144,19 @@ class GumroadLicenseManager {
       subscriptionStatus: document.getElementById("subscriptionStatus"),
       chartsSection: document.querySelector(".charts-section"),
       proOverlays: document.querySelectorAll(".pro-feature-overlay"),
+      exportButtons: document.querySelectorAll(".export-btn"),
+      limitationNotices: document.querySelectorAll(".free-limitation-notice"),
     };
 
-    // Show/hide pro features
-    elements.proFeatures.forEach((element) => {
-      if (isActive) {
-        element.classList.remove("pro-feature-locked");
-        element.removeAttribute("disabled");
-      } else {
-        element.classList.add("pro-feature-locked");
-        element.setAttribute("disabled", "true");
-      }
-    });
+    // Export buttons - only show for Pro users
+    // elements.exportButtons.forEach((btn) => {
+    //   if (isActive) {
+    //     btn.style.display = "inline-flex";
+    //     btn.removeAttribute("disabled");
+    //   } else {
+    //     btn.style.display = "none";
+    //   }
+    // });
 
     // Show appropriate labels
     elements.freeLabels.forEach((label) => {
@@ -174,26 +176,21 @@ class GumroadLicenseManager {
     if (elements.subscriptionStatus) {
       elements.subscriptionStatus.textContent = isActive
         ? "🔥 Pro Member"
-        : "🆓 Free User";
+        : "🆓 Free Tier";
       elements.subscriptionStatus.className = isActive
         ? "subscription-status pro"
         : "subscription-status free";
     }
 
-    // Show/hide charts section
-    if (elements.chartsSection) {
-      if (isActive) {
-        elements.chartsSection.style.display = "block";
-        elements.proOverlays.forEach(
-          (overlay) => (overlay.style.display = "none")
-        );
-      } else {
-        // Don't hide section, but show overlay
-        elements.proOverlays.forEach(
-          (overlay) => (overlay.style.display = "flex")
-        );
-      }
-    }
+    // Charts are now available for everyone - remove overlays
+    elements.proOverlays.forEach((overlay) => {
+      overlay.style.display = "none";
+    });
+
+    // Hide limitation notices (no more 50 user limit)
+    elements.limitationNotices.forEach((notice) => {
+      notice.style.display = "none";
+    });
 
     // Update refresh counter
     this.updateRefreshCounter();
@@ -253,7 +250,7 @@ class GumroadLicenseManager {
     localStorage.setItem(this.dailyUsageKey, JSON.stringify(defaultUsage));
   }
 
-  // Check if refresh is available
+  // Check if refresh is available - FREE: 1 per day, PRO: Unlimited
   canRefresh() {
     if (this.isPro()) return true;
 
@@ -270,16 +267,14 @@ class GumroadLicenseManager {
     this.updateRefreshCounter();
   }
 
-  // Check if export is available
+  // Check if export is available - PRO ONLY
   canExport() {
-    return true;
-    // return this.isPro(); // Export only for pro users
+    return this.isPro(); // Export only for pro users
   }
 
-  // Check if charts are available
+  // Check if charts are available - FREE AND PRO
   canViewCharts() {
-    return true;
-    // return this.isPro(); // Charts only for pro users
+    return true; // Charts available for everyone
   }
 
   // Update refresh counter display
@@ -342,29 +337,13 @@ class GumroadLicenseManager {
       }
     });
 
-    // Listen for chart access attempts
-    document.addEventListener("click", (e) => {
-      if (
-        e.target.matches("[data-chart-access]") ||
-        e.target.closest("[data-chart-access]")
-      ) {
-        if (!this.canViewCharts()) {
-          e.preventDefault();
-          this.showProFeatureMessage("Charts & Analytics");
-          return false;
-        }
-      }
-    });
-
     // Listen for export attempts
     document.addEventListener("click", (e) => {
-      if (
-        e.target.matches(".card-export-btn") ||
-        e.target.closest(".card-export-btn")
-      ) {
+      if (e.target.matches(".export-btn") || e.target.closest(".export-btn")) {
         if (!this.canExport()) {
           e.preventDefault();
-          this.showProFeatureMessage("Export Data");
+          e.stopPropagation();
+          this.showExportLimitMessage();
           return false;
         }
       }
@@ -381,6 +360,22 @@ class GumroadLicenseManager {
       actions: [
         {
           text: "Upgrade to Pro ($1.49/month)",
+          action: () => this.openUpgradePage(),
+        },
+      ],
+    });
+  }
+
+  // Show export limit message
+  showExportLimitMessage() {
+    this.showToast({
+      type: "info",
+      title: "Export - Pro Feature",
+      message:
+        "Export functionality is available for Pro users. Upgrade to unlock data export!",
+      actions: [
+        {
+          text: "Upgrade Now",
           action: () => this.openUpgradePage(),
         },
       ],
@@ -429,7 +424,7 @@ class GumroadLicenseManager {
           type: "success",
           title: "License Activated!",
           message:
-            "Welcome to Instagram Tracker Pro! All features are now unlocked.",
+            "Welcome to Instagram Tracker Pro! Unlimited refreshes and export features unlocked.",
         });
 
         // Close settings modal if open
@@ -476,7 +471,7 @@ class GumroadLicenseManager {
       type: "info",
       title: "License Deactivated",
       message:
-        "Your Pro license has been deactivated. You are now using the Free tier.",
+        "Your Pro license has been deactivated. You now have 1 refresh per day and no export features.",
     });
   }
 
@@ -493,32 +488,32 @@ class GumroadLicenseManager {
     };
 
     toast.innerHTML = `
-            <div class="toast-content">
-                <div class="toast-icon">${iconMap[type] || "ℹ️"}</div>
-                <div class="toast-body">
-                    <div class="toast-title">${title}</div>
-                    <div class="toast-message">${message}</div>
-                    ${
-                      actions.length > 0
-                        ? `
-                        <div class="toast-actions">
-                            ${actions
-                              .map(
-                                (action, index) => `
-                                <button class="toast-action-btn" data-action="${index}">
-                                    ${action.text}
-                                </button>
-                            `
-                              )
-                              .join("")}
-                        </div>
-                    `
-                        : ""
-                    }
-                </div>
-                <button class="toast-close">×</button>
-            </div>
-        `;
+          <div class="toast-content">
+              <div class="toast-icon">${iconMap[type] || "ℹ️"}</div>
+              <div class="toast-body">
+                  <div class="toast-title">${title}</div>
+                  <div class="toast-message">${message}</div>
+                  ${
+                    actions.length > 0
+                      ? `
+                      <div class="toast-actions">
+                          ${actions
+                            .map(
+                              (action, index) => `
+                              <button class="toast-action-btn" data-action="${index}">
+                                  ${action.text}
+                              </button>
+                          `
+                            )
+                            .join("")}
+                      </div>
+                  `
+                      : ""
+                  }
+              </div>
+              <button class="toast-close">×</button>
+          </div>
+      `;
 
     // Add event listeners
     toast.addEventListener("click", (e) => {

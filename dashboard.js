@@ -631,10 +631,10 @@ class DashboardApp {
     });
 
     // Dark mode toggle
-    document.getElementById("darkMode").addEventListener("change", (e) => {
-      const theme = e.target.checked ? "dark" : "light";
-      this.ui.applyTheme(theme);
-    });
+    // document.getElementById("darkMode").addEventListener("change", (e) => {
+    //   const theme = e.target.checked ? "dark" : "light";
+    //   this.ui.applyTheme(theme);
+    // });
 
     // Keyboard shortcuts
     document.addEventListener("keydown", (e) => {
@@ -996,4 +996,239 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   });
+})();
+
+(function () {
+  // Initialize application
+  document.addEventListener("DOMContentLoaded", function () {
+    // License activation functionality
+    const activateLicenseBtn = document.getElementById("activateLicenseBtn");
+    const licenseKeyInput = document.getElementById("licenseKeyInput");
+
+    if (activateLicenseBtn && licenseKeyInput) {
+      activateLicenseBtn.addEventListener("click", async function () {
+        const licenseKey = licenseKeyInput.value.trim();
+        if (window.gumroadLicenseManager) {
+          await window.gumroadLicenseManager.activateLicense(licenseKey);
+        }
+      });
+
+      // Allow Enter key to activate license
+      licenseKeyInput.addEventListener("keypress", function (e) {
+        if (e.key === "Enter") {
+          activateLicenseBtn.click();
+        }
+      });
+    }
+
+    // License deactivation
+    const deactivateLicenseBtn = document.getElementById(
+      "deactivateLicenseBtn"
+    );
+    if (deactivateLicenseBtn) {
+      deactivateLicenseBtn.addEventListener("click", function () {
+        if (
+          confirm(
+            "Are you sure you want to deactivate your Pro license? You will lose unlimited refreshes and export features."
+          )
+        ) {
+          if (window.gumroadLicenseManager) {
+            window.gumroadLicenseManager.deactivateLicense();
+          }
+        }
+      });
+    }
+
+    // Manage billing
+    const manageBillingBtn = document.getElementById("manageBillingBtn");
+    if (manageBillingBtn) {
+      manageBillingBtn.addEventListener("click", function () {
+        chrome.tabs.create({ url: "https://customers.gumroad.com" });
+      });
+    }
+
+    // Export button functionality
+    const exportBtn = document.getElementById("exportBtn");
+    if (exportBtn) {
+      exportBtn.addEventListener("click", function () {
+        if (
+          window.gumroadLicenseManager &&
+          window.gumroadLicenseManager.canExport()
+        ) {
+          // Get current category from active card or default to followers
+          const activeCard = document.querySelector(".analytics-card.active");
+          const category = activeCard
+            ? activeCard.dataset.category
+            : "followers";
+
+          // Trigger export for current category
+          if (window.exportUserData) {
+            window.exportUserData(category);
+          } else {
+            console.log("Export functionality not yet implemented");
+            // You can implement the actual export logic here
+          }
+        }
+      });
+    }
+
+    // Listen for license status changes
+    window.addEventListener("licenseStatusChanged", function (e) {
+      const state = e.detail;
+      console.log("License status changed:", state);
+
+      // Update license display in settings
+      const currentLicenseKey = document.getElementById("currentLicenseKey");
+      if (currentLicenseKey && state.licenseKey) {
+        currentLicenseKey.value = state.licenseKey;
+      }
+
+      // Clear license input when activated
+      if (state.isActive && licenseKeyInput) {
+        licenseKeyInput.value = "";
+      }
+
+      // Update usage statistics
+      updateUsageStats();
+    });
+
+    // Update usage statistics
+    function updateUsageStats() {
+      if (window.gumroadLicenseManager) {
+        const usage = window.gumroadLicenseManager.getTodayUsage();
+        const todayRefreshes = document.getElementById("todayRefreshes");
+        if (todayRefreshes) {
+          todayRefreshes.textContent = usage.refreshCount;
+        }
+      }
+    }
+
+    // Initial usage stats update
+    updateUsageStats();
+
+    // Add analytics card click animations
+    document.querySelectorAll(".analytics-card").forEach((card) => {
+      card.addEventListener("click", function () {
+        // Remove active class from all cards
+        document
+          .querySelectorAll(".analytics-card")
+          .forEach((c) => c.classList.remove("active"));
+        // Add active class to clicked card
+        this.classList.add("active");
+
+        // Update list title based on selected card
+        const listTitle = document.getElementById("listTitle");
+        const cardTitle = this.querySelector("h3").textContent;
+        if (listTitle) {
+          listTitle.textContent = `👥 ${cardTitle}`;
+        }
+      });
+    });
+
+    // Enhanced refresh button animation
+    const refreshBtn = document.getElementById("refreshBtn");
+    if (refreshBtn) {
+      refreshBtn.addEventListener("click", function () {
+        const icon = this.querySelector(".refresh-icon");
+        if (icon) {
+          icon.style.animation = "spin 1s linear infinite";
+          setTimeout(() => {
+            icon.style.animation = "";
+          }, 2000);
+        }
+      });
+    }
+  });
+
+  // Export functions for use by other scripts
+  window.InstagramTrackerApp = {
+    updateUsageStats: function () {
+      if (window.gumroadLicenseManager) {
+        const usage = window.gumroadLicenseManager.getTodayUsage();
+        const todayRefreshes = document.getElementById("todayRefreshes");
+        if (todayRefreshes) {
+          todayRefreshes.textContent = usage.refreshCount;
+        }
+      }
+    },
+  };
+
+  // Export current filtered user list to CSV
+  window.exportUserData = function (category) {
+    // Find the main app/dashboard instance; adapt if you reference it differently
+    const appInstance = window.instagramTracker; // adjust based on your main instance global
+
+    if (!appInstance || !appInstance.currentData) {
+      if (window.ui && window.ui.showToast) {
+        window.ui.showToast("No user data loaded", "error");
+      } else {
+        alert("No user data loaded");
+      }
+      return;
+    }
+
+    // Map category keys to the actual data array in currentData
+    const categoryMap = {
+      notFollowingBack: "notFollowingMeBack",
+      iAmNotFollowingBack: "iAmNotFollowingBack",
+      mutualFollowers: "mutualFollowers",
+      lostFollowers: "lostFollowers",
+      newFollowers: "newFollowers",
+      followers: "followers",
+      followings: "followings",
+      // Add others if present
+    };
+
+    const arrayKey = categoryMap[category] || "followers";
+    const users = appInstance.currentData[arrayKey];
+
+    if (!Array.isArray(users) || users.length === 0) {
+      if (window.ui && window.ui.showToast) {
+        window.ui.showToast("No users to export for this filter", "warning");
+      } else {
+        alert("No users to export for this filter");
+      }
+      return;
+    }
+
+    // Convert to CSV string
+    function toCsv(arr) {
+      if (!arr || arr.length === 0) return "";
+      const cols = [
+        "id",
+        "username",
+        "full_name",
+        "profile_pic_url",
+        "is_verified",
+        "is_private",
+      ];
+      const header = cols.join(",");
+      const rows = arr.map((user) =>
+        cols
+          .map((col) => `"${String(user[col] ?? "").replace(/"/g, '""')}"`)
+          .join(",")
+      );
+      return [header].concat(rows).join("\r\n");
+    }
+
+    const csvString = toCsv(users);
+
+    // Download
+    const blob = new Blob([csvString], { type: "text/csv" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    const date = new Date().toISOString().slice(0, 10);
+    a.download = `instagram_${category}_${date}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => {
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }, 200);
+
+    if (window.ui && window.ui.showToast) {
+      window.ui.showToast("User list exported as CSV!", "success");
+    }
+  };
 })();
