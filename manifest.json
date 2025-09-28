@@ -1,21 +1,34 @@
 {
   "manifest_version": 3,
-  "name": "IG Tracker - Instagram Follower Analytics",
-  "description": "Track your Instagram followers, unfollowers, and get insights about your profile with beautiful analytics.",
+  "name": "Instagram Tracker Pro",
   "version": "2.0.0",
+  "description": "Track your Instagram followers, unfollowers, and analytics with Pro features",
+  "permissions": ["activeTab", "storage", "identity", "tabs", "cookies"],
+  "host_permissions": [
+    "https://*.instagram.com/*",
+    "https://api.gumroad.com/*",
+    "https://*.fbcdn.net/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.instagram.com/*"],
+      "js": ["instagram-api.js"]
+    }
+  ],
+  "action": {},
   "icons": {
     "16": "icons/16.png",
     "32": "icons/32.png",
     "48": "icons/48.png",
     "128": "icons/128.png"
   },
-  "action": {},
-  "background": {
-    "service_worker": "background.js"
-  },
-  "permissions": ["storage", "cookies"],
-  "host_permissions": ["*://*.instagram.com/*", "https://*.fbcdn.net/*"],
-  "content_security_policy": {
-    "extension_pages": "script-src 'self'"
-  }
+  "web_accessible_resources": [
+    {
+      "resources": ["*.js", "*.css", "*.html"],
+      "matches": ["https://*.instagram.com/*"]
+    }
+  ]
 }

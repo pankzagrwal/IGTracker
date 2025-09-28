@@ -930,3 +930,70 @@ document.addEventListener("DOMContentLoaded", () => {
     updateStatus: updateLoadingStatus,
   };
 })();
+
+(function () {
+  document.addEventListener("DOMContentLoaded", function () {
+    // License activation functionality
+    const activateLicenseBtn = document.getElementById("activateLicenseBtn");
+    const licenseKeyInput = document.getElementById("licenseKeyInput");
+
+    if (activateLicenseBtn && licenseKeyInput) {
+      activateLicenseBtn.addEventListener("click", async function () {
+        const licenseKey = licenseKeyInput.value.trim();
+        if (window.gumroadLicenseManager) {
+          await window.gumroadLicenseManager.activateLicense(licenseKey);
+        }
+      });
+
+      // Allow Enter key to activate license
+      licenseKeyInput.addEventListener("keypress", function (e) {
+        if (e.key === "Enter") {
+          activateLicenseBtn.click();
+        }
+      });
+    }
+
+    // License deactivation
+    const deactivateLicenseBtn = document.getElementById(
+      "deactivateLicenseBtn"
+    );
+    if (deactivateLicenseBtn) {
+      deactivateLicenseBtn.addEventListener("click", function () {
+        if (
+          confirm(
+            "Are you sure you want to deactivate your Pro license? You will lose access to Pro features."
+          )
+        ) {
+          if (window.gumroadLicenseManager) {
+            window.gumroadLicenseManager.deactivateLicense();
+          }
+        }
+      });
+    }
+
+    // Manage billing
+    const manageBillingBtn = document.getElementById("manageBillingBtn");
+    if (manageBillingBtn) {
+      manageBillingBtn.addEventListener("click", function () {
+        chrome.tabs.create({ url: "https://customers.gumroad.com" });
+      });
+    }
+
+    // Listen for license status changes
+    window.addEventListener("licenseStatusChanged", function (e) {
+      const state = e.detail;
+      console.log("License status changed:", state);
+
+      // Update license display in settings
+      const currentLicenseKey = document.getElementById("currentLicenseKey");
+      if (currentLicenseKey && state.licenseKey) {
+        currentLicenseKey.value = state.licenseKey;
+      }
+
+      // Clear license input when activated
+      if (state.isActive && licenseKeyInput) {
+        licenseKeyInput.value = "";
+      }
+    });
+  });
+})();
