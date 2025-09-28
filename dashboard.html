@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Instagram Tracker Dashboard</title>
     <link rel="stylesheet" href="./style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
     <div id="app" class="app">
@@ -12,24 +13,29 @@
         <div id="loadingScreen" class="loading-screen">
             <div class="loading-container">
                 <div class="loading-spinner"></div>
-                <h2>Loading Instagram Data...</h2>
-                <p id="loadingStatus">Initializing...</p>
+                <h2>📱 Instagram Tracker</h2>
+                <p id="loadingStatus">Loading Instagram Data...</p>
                 <div class="progress-bar">
                     <div id="progressFill" class="progress-fill"></div>
                 </div>
+                <p style="font-size: 0.875rem; opacity: 0.8; margin-top: 1rem;">Initializing...</p>
             </div>
         </div>
 
         <!-- Login Prompt -->
         <div id="loginPrompt" class="login-prompt hidden">
             <div class="login-container">
-                <div class="login-icon">🔒</div>
+                <div class="login-icon">📱</div>
                 <h2>Please Login to Instagram</h2>
                 <p>You need to be logged into Instagram to use this tracker.</p>
-                <a href="https://www.instagram.com" target="_blank" class="btn btn-primary">
-                    Go to Instagram
-                </a>
-                <button id="retryLogin" class="btn btn-secondary">Try Again</button>
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem; justify-content: center; flex-wrap: wrap;">
+                    <a href="https://www.instagram.com" target="_blank" class="btn btn-primary">
+                        🔗 Go to Instagram
+                    </a>
+                    <button id="retryLogin" class="btn btn-secondary">
+                        🔄 Try Again
+                    </button>
+                </div>
             </div>
         </div>
 
@@ -42,6 +48,10 @@
                         <h1>📊 IG Tracker</h1>
                     </div>
                     <div class="header-actions">
+                        <!-- Dark Mode Toggle Button -->
+                        <button id="themeToggle" class="btn btn-icon" title="Toggle Dark/Light Mode">
+                            <span class="icon">🌙</span>
+                        </button>
                         <button id="refreshBtn" class="btn btn-icon" title="Refresh Data">
                             <span class="icon">🔄</span>
                         </button>
@@ -57,7 +67,7 @@
                 <div class="profile-card">
                     <div class="profile-info">
                         <div class="profile-avatar">
-                            <img id="userAvatar" src="" alt="Profile Picture" crossorigin="anonymous">
+                            <img id="userAvatar" src="" alt="Profile Picture">
                         </div>
                         <div class="profile-details">
                             <h2 id="userFullName">Loading...</h2>
@@ -149,7 +159,7 @@
             <!-- Charts Section -->
             <section class="charts-section">
                 <div class="chart-container">
-                    <h3>Followers Growth Chart</h3>
+                    <h3>📈 Followers Growth Chart</h3>
                     <canvas id="followersChart"></canvas>
                 </div>
             </section>
@@ -157,7 +167,7 @@
             <!-- User List Section -->
             <section class="list-section">
                 <div class="list-header">
-                    <h3 id="listTitle">Users</h3>
+                    <h3 id="listTitle">👥 Users</h3>
                     <div class="list-controls">
                         <div class="search-container">
                             <input type="text" id="searchInput" placeholder="Search users..." class="search-input">
@@ -176,9 +186,9 @@
                     </div>
                     
                     <div class="pagination">
-                        <button id="prevPageBtn" class="btn btn-small" disabled>Previous</button>
+                        <button id="prevPageBtn" class="btn btn-small" disabled>⬅️ Previous</button>
                         <span id="pageInfo">Page 1 of 1</span>
-                        <button id="nextPageBtn" class="btn btn-small" disabled>Next</button>
+                        <button id="nextPageBtn" class="btn btn-small" disabled>Next ➡️</button>
                     </div>
                 </div>
             </section>
@@ -188,12 +198,12 @@
         <div id="settingsModal" class="modal hidden">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h3>Settings</h3>
-                    <button id="closeSettingsBtn" class="btn btn-icon">×</button>
+                    <h3>⚙️ Settings</h3>
+                    <button id="closeSettingsBtn" class="btn btn-icon">✖️</button>
                 </div>
                 <div class="modal-body">
                     <div class="setting-group">
-                        <label>Refresh Interval (minutes):</label>
+                        <label>⏱️ Refresh Interval (minutes):</label>
                         <select id="refreshInterval">
                             <option value="30">30 minutes</option>
                             <option value="60" selected>1 hour</option>
@@ -204,18 +214,18 @@
                     <div class="setting-group">
                         <label>
                             <input type="checkbox" id="showNotifications"> 
-                            Show notifications for changes
+                            🔔 Show notifications for changes
                         </label>
                     </div>
                     <div class="setting-group">
                         <label>
                             <input type="checkbox" id="darkMode"> 
-                            Dark mode
+                            🌙 Dark mode
                         </label>
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button id="saveSettingsBtn" class="btn btn-primary">Save Settings</button>
+                    <button id="saveSettingsBtn" class="btn btn-primary">💾 Save Settings</button>
                 </div>
             </div>
         </div>
@@ -223,6 +233,8 @@
         <!-- Toast Notifications -->
         <div id="toastContainer" class="toast-container"></div>
     </div>
+
+    <!-- Scripts -->
     <script src="chart.js"></script>
     <script src="instagram-api.js"></script>
     <script src="storage.js"></script>

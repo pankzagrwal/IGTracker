@@ -763,3 +763,170 @@ document.addEventListener("DOMContentLoaded", () => {
   // Make app globally accessible for debugging
   window.instagramTracker = app;
 });
+
+(function () {
+  // Theme Management System
+  function initTheme() {
+    const savedTheme =
+      localStorage.getItem("instagram-tracker-theme") || "light";
+    const systemPrefersDark = window.matchMedia(
+      "(prefers-color-scheme: dark)"
+    ).matches;
+    const theme =
+      savedTheme !== "auto" ? savedTheme : systemPrefersDark ? "dark" : "light";
+
+    document.body.setAttribute("data-theme", theme);
+
+    const darkModeCheckbox = document.getElementById("darkMode");
+    const themeToggle = document.getElementById("themeToggle");
+
+    if (darkModeCheckbox) {
+      darkModeCheckbox.checked = theme === "dark";
+    }
+
+    if (themeToggle) {
+      const icon = themeToggle.querySelector(".icon");
+      if (icon) {
+        icon.textContent = theme === "dark" ? "☀️" : "🌙";
+      }
+    }
+  }
+
+  function toggleTheme() {
+    const currentTheme = document.body.getAttribute("data-theme");
+    const newTheme = currentTheme === "light" ? "dark" : "light";
+
+    document.body.setAttribute("data-theme", newTheme);
+    localStorage.setItem("instagram-tracker-theme", newTheme);
+
+    const darkModeCheckbox = document.getElementById("darkMode");
+    const themeToggle = document.getElementById("themeToggle");
+
+    if (darkModeCheckbox) {
+      darkModeCheckbox.checked = newTheme === "dark";
+    }
+
+    if (themeToggle) {
+      const icon = themeToggle.querySelector(".icon");
+      if (icon) {
+        icon.textContent = newTheme === "dark" ? "☀️" : "🌙";
+      }
+    }
+  }
+
+  // Enhanced Loading Animation
+  function updateProgressBar(percentage) {
+    const progressFill = document.getElementById("progressFill");
+    if (progressFill) {
+      progressFill.style.width = percentage + "%";
+    }
+  }
+
+  function updateLoadingStatus(status) {
+    const loadingStatus = document.getElementById("loadingStatus");
+    if (loadingStatus) {
+      loadingStatus.textContent = status;
+    }
+  }
+
+  // Initialize theme on page load
+  document.addEventListener("DOMContentLoaded", function () {
+    initTheme();
+
+    // Add theme toggle event listener
+    const themeToggle = document.getElementById("themeToggle");
+    if (themeToggle) {
+      themeToggle.addEventListener("click", toggleTheme);
+    }
+
+    // Add dark mode checkbox listener
+    const darkModeCheckbox = document.getElementById("darkMode");
+    if (darkModeCheckbox) {
+      darkModeCheckbox.addEventListener("change", function (e) {
+        const theme = e.target.checked ? "dark" : "light";
+        document.body.setAttribute("data-theme", theme);
+        localStorage.setItem("instagram-tracker-theme", theme);
+
+        const themeToggle = document.getElementById("themeToggle");
+        if (themeToggle) {
+          const icon = themeToggle.querySelector(".icon");
+          if (icon) {
+            icon.textContent = theme === "dark" ? "☀️" : "🌙";
+          }
+        }
+      });
+    }
+
+    // Listen for system theme changes
+    window
+      .matchMedia("(prefers-color-scheme: dark)")
+      .addEventListener("change", function (e) {
+        const savedTheme = localStorage.getItem("instagram-tracker-theme");
+        if (savedTheme === "auto" || !savedTheme) {
+          const theme = e.matches ? "dark" : "light";
+          document.body.setAttribute("data-theme", theme);
+
+          const darkModeCheckbox = document.getElementById("darkMode");
+          const themeToggle = document.getElementById("themeToggle");
+
+          if (darkModeCheckbox) {
+            darkModeCheckbox.checked = theme === "dark";
+          }
+
+          if (themeToggle) {
+            const icon = themeToggle.querySelector(".icon");
+            if (icon) {
+              icon.textContent = theme === "dark" ? "☀️" : "🌙";
+            }
+          }
+        }
+      });
+
+    // Add smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener("click", function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute("href"));
+        if (target) {
+          target.scrollIntoView({
+            behavior: "smooth",
+          });
+        }
+      });
+    });
+
+    // Add analytics card click animations
+    document.querySelectorAll(".analytics-card").forEach((card) => {
+      card.addEventListener("click", function () {
+        // Remove active class from all cards
+        document
+          .querySelectorAll(".analytics-card")
+          .forEach((c) => c.classList.remove("active"));
+        // Add active class to clicked card
+        this.classList.add("active");
+      });
+    });
+
+    // Refresh button loading state
+    const refreshBtn = document.getElementById("refreshBtn");
+    if (refreshBtn) {
+      refreshBtn.addEventListener("click", function () {
+        const icon = this.querySelector(".icon");
+        if (icon) {
+          icon.style.animation = "spin 1s linear infinite";
+          setTimeout(() => {
+            icon.style.animation = "";
+          }, 2000);
+        }
+      });
+    }
+  });
+
+  // Export functions for use by other scripts
+  window.InstagramTrackerTheme = {
+    init: initTheme,
+    toggle: toggleTheme,
+    updateProgress: updateProgressBar,
+    updateStatus: updateLoadingStatus,
+  };
+})();
