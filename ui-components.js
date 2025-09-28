@@ -139,9 +139,9 @@ class UIComponents {
 
     const badges = [];
     if (user.is_verified)
-      badges.push('<div class="badge badge-verified">✓</div>');
+      badges.push('<div title="verified" class="badge badge-verified">✓</div>');
     if (user.is_private)
-      badges.push('<div class="badge badge-private">🔒</div>');
+      badges.push('<div title="private" class="badge badge-private">🔒</div>');
 
     const unfollowButton = showUnfollowButton
       ? `<button class="btn btn-unfollow" data-user-id="${user.id}">Unfollow</button>`
@@ -149,7 +149,9 @@ class UIComponents {
 
     userItem.innerHTML = `
         <div class="user-avatar">
-          <img src="${user.profile_pic_url}" alt="${user.username}" 
+          <img crossorigin="anonymous"  src="${user.profile_pic_url}" alt="${
+      user.username
+    }" 
                onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMjAiIGZpbGw9IiNFNUU3RUIiLz4KPHBhdGggZD0iTTIwIDIwQzIyLjc2MTQgMjAgMjUgMTcuNzYxNCAyNSAxNUMyNSAxMi4yMzg2IDIyLjc2MTQgMTAgMjAgMTBDMTcuMjM4NiAxMCAxNSAxMi4yMzg2IDE1IDE1QzE1IDE3Ljc2MTQgMTcuMjM4NiAyMCAyMCAyMFoiIGZpbGw9IiM5Q0EzQUYiLz4KPHBhdGggZD0iTTMwIDMwQzMwIDI1LjAyOTQgMjUuNTIyOCAyMSAyMCAyMUMxNC40NzcyIDIxIDEwIDI1LjAyOTQgMTAgMzBIMzBaIiBmaWxsPSIjOUNBM0FGIi8+Cjwvc3ZnPgo='">
         </div>
         <div class="user-info">

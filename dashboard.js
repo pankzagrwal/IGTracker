@@ -126,10 +126,9 @@ class DashboardApp {
   // Refresh data from Instagram API
   async refreshData(background = false) {
     try {
+      let hideLoading;
       if (!background) {
-        const hideLoading = this.showLoadingScreen(
-          "Fetching Instagram data..."
-        );
+        hideLoading = this.showLoadingScreen("Fetching Instagram data...");
       }
 
       // Update loading status progressively
