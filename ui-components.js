@@ -1,4 +1,5 @@
 // UI Components and Utilities
+let chartInstance;
 class UIComponents {
   constructor() {
     this.toastContainer = null;
@@ -292,12 +293,15 @@ class UIComponents {
         },
       },
     };
-
-    return new Chart(ctx, {
+    if (chartInstance) {
+      chartInstance.destroy();
+    }
+    chartInstance = new Chart(ctx, {
       type: options.type || "line",
       data: data,
       options: { ...defaultOptions, ...options },
     });
+    return chartInstance;
   }
 
   // Debounce function

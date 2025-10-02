@@ -46,7 +46,7 @@
             <header class="header">
                 <div class="header-content">
                     <div class="logo">
-                        <h1>📊 IG Tracker</h1>
+                        <h1>📊 InstaFollow Insights</h1>
                     </div>
                     <div class="header-actions">
                         <!-- Subscription Status -->
@@ -90,7 +90,7 @@
                 <div class="profile-card">
                     <div class="profile-info">
                         <div class="profile-avatar">
-                            <img id="userAvatar" src="" alt="Profile Picture">
+                            <img crossorigin="anonymous" id="userAvatar" src="" alt="Profile Picture">
                         </div>
                         <div class="profile-details">
                             <h2 id="userFullName">Loading...</h2>
@@ -354,12 +354,16 @@
         <div id="toastContainer" class="toast-container"></div>
     </div>
 
-    <!-- Scripts -->
+    <!-- Core Scripts - Load in order -->
     <script src="chart.js"></script>
     <script src="instagram-api.js"></script>
     <script src="storage.js"></script>
-    <script src="gumroad-license-manager.js"></script>
-    <script src="ui-components.js"></script>
     <script src="dashboard.js"></script>
+    <script src="ui-components.js"></script>
+    <script src="settings-manager.js"></script>
+    <script src="monetization.js"></script>
+    <script src="data-export.js"></script>
+    <script src="ui-manager.js"></script>
+    <script src="app-core.js"></script>
 </body>
 </html>
